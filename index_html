@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Automatisierung Vorarlberg</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#fff;min-height:100vh}
+.wrapper{max-width:800px;margin:0 auto;padding:20px}
+.header{text-align:center;padding:60px 20px 40px}
+.header h1{font-family:'Playfair Display',serif;font-size:2.8em;font-weight:700;margin-bottom:10px;background:linear-gradient(135deg,#fff,#D4AF37);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header p{color:rgba(255,255,255,0.5);font-size:1em;letter-spacing:0.1em;text-transform:uppercase}
+.line{width:60px;height:1px;background:#D4AF37;margin:20px auto}
+.chat-box{background:rgba(255,255,255,0.03);border:1px solid rgba(212,175,55,0.2);border-radius:12px;padding:25px;margin-bottom:30px}
+.chat-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.chat-icon{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#B8860B);display:flex;align-items:center;justify-content:center;font-size:16px}
+.chat-header h3{font-family:'Playfair Display',serif;font-size:1em}
+.chat-header p{font-size:0.75em;color:rgba(255,255,255,0.4);margin-top:2px}
+.chat-area{height:280px;overflow-y:auto;margin-bottom:15px;padding-right:8px}
+.chat-area::-webkit-scrollbar{width:3px}
+.chat-area::-webkit-scrollbar-thumb{background:rgba(212,175,55,0.3);border-radius:3px}
+.msg{max-width:75%;padding:12px 16px;border-radius:14px;font-size:0.9em;line-height:1.5;margin:8px 0}
+.bot{background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(212,175,55,0.05));border:1px solid rgba(212,175,55,0.2);margin-right:auto;border-bottom-left-radius:4px}
+.user{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);margin-left:auto;border-bottom-right-radius:4px}
+.typing{display:none;align-items:center;gap:8px;padding:10px 0;color:rgba(255,255,255,0.4);font-size:0.85em}
+.dots{display:flex;gap:4px}
+.dots span{width:5px;height:5px;background:#D4AF37;border-radius:50%;animation:typ 1.4s infinite}
+.dots span:nth-child(2){animation-delay:0.2s}
+.dots span:nth-child(3){animation-delay:0.4s}
+@keyframes typ{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.input-row{display:flex;gap:10px;padding-top:15px;border-top:1px solid rgba(255,255,255,0.08)}
+.input-row input{flex:1;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#fff;font-size:0.9em;outline:none}
+.input-row input:focus{border-color:rgba(212,175,55,0.4)}
+.input-row button{padding:12px 24px;background:linear-gradient(135deg,#D4AF37,#B8860B);border:none;border-radius:10px;color:#0a0a0a;font-weight:600;font-size:0.9em;cursor:pointer}
+.section-title{text-align:center;margin:40px 0 25px}
+.section-title h2{font-family:'Playfair Display',serif;font-size:1.8em;margin-bottom:8px}
+.section-title p{color:rgba(255,255,255,0.5);font-size:0.9em}
+.features{display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
+.feat{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:20px;display:flex;align-items:center;gap:15px}
+.feat-icon{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,rgba(212,175,55,0.2),rgba(212,175,55,0.05));display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid rgba(212,175,55,0.15);flex-shrink:0}
+.feat h3{font-family:'Playfair Display',serif;font-size:1em;color:#F4E8C1;margin-bottom:4px}
+.feat p{color:rgba(255,255,255,0.5);font-size:0.85em;line-height:1.4}
+.pricing{display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
+.price-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:25px;text-align:center}
+.price-card.best{border-color:rgba(212,175,55,0.3);background:linear-gradient(135deg,rgba(212,175,55,0.08),rgba(212,175,55,0.02))}
+.price-label{font-size:0.75em;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:10px}
+.price-num{font-family:'Playfair Display',serif;font-size:2.2em;font-weight:700;color:#D4AF37;margin:8px 0}
+.price-num small{display:block;font-size:0.4em;color:rgba(255,255,255,0.5);font-family:'Inter',sans-serif;font-weight:400;margin-top:4px}
+.price-desc{color:rgba(255,255,255,0.5);font-size:0.85em;margin-bottom:15px;padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.price-list{list-style:none;padding:0}
+.price-list li{padding:6px 0;color:rgba(255,255,255,0.7);font-size:0.85em;display:flex;align-items:center;gap:8px}
+.price-list li::before{content:'✦';color:#D4AF37;font-size:0.7em}
+.cta-box{text-align:center;padding:50px 20px;background:linear-gradient(to bottom,transparent,rgba(212,175,55,0.03),transparent);margin-bottom:30px}
+.cta-box h2{font-family:'Playfair Display',serif;font-size:2em;margin-bottom:10px}
+.cta-box p{color:rgba(255,255,255,0.5);font-size:0.95em;margin-bottom:25px}
+.cta-btn{display:inline-block;padding:16px 40px;background:linear-gradient(135deg,#D4AF37,#B8860B);color:#0a0a0a;text-decoration:none;border-radius:25px;font-size:1em;font-weight:600}
+.footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255,0.06)}
+.footer .loc{color:rgba(255,255,255,0.6);font-size:0.9em;margin-bottom:8px}
+.footer p{color:rgba(255,255,255,0.4);font-size:0.8em;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<div class="header">
+<h1>AI Automatisierung</h1>
+<div class="line"></div>
+<p>Ihr digitaler Mitarbeiter für Vorarlberg</p>
+</div>
+
+<div class="chat-box">
+<div class="chat-header">
+<div class="chat-icon">🤖</div>
+<div>
+<h3>AI Concierge</h3>
+<p>Immer für Sie da</p>
+</div>
+</div>
+<div class="chat-area" id="chatArea">
+<div class="msg bot">Guten Tag! Ich bin Ihr persönlicher AI-Assistent. Wie kann ich Ihnen heute helfen?</div>
+</div>
+<div class="typing" id="typing">
+<div class="dots"><span></span><span></span><span></span></div>
+<span>Assistent schreibt...</span>
+</div>
+<div class="input-row">
+<input type="text" id="userInput" placeholder="Ihre Nachricht..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button onclick="sendMessage()">Senden</button>
+</div>
+</div>
+
+<div class="section-title">
+<h2>Exklusive Vorteile</h2>
+<p>Maßgeschneiderte Lösungen für Ihr Unternehmen</p>
+</div>
+<div class="features">
+<div class="feat">
+<div class="feat-icon">⚡</div>
+<div>
+<h3>Sofortige Antworten</h3>
+<p>24/7 verfügbar ohne Wartezeiten</p>
+</div>
+</div>
+<div class="feat">
+<div class="feat-icon">📅</div>
+<div>
+<h3>Intelligente Terminbuchung</h3>
+<p>Automatische Kalenderintegration mit Erinnerungen</p>
+</div>
+</div>
+<div class="feat">
+<div class="feat-icon">💎</div>
+<div>
+<h3>Premium White-Label</h3>
+<p>Ihr Logo, Ihre Farben, Ihr Name</p>
+</div>
+</div>
+<div class="feat">
+<div class="feat-icon">🔒</div>
+<div>
+<h3>DSGVO-konform</h3>
+<p>Höchste Datenschutzstandards</p>
+</div>
+</div>
+</div>
+
+<div class="section-title">
+<h2>Exklusive Pakete</h2>
+<p>Transparente Preise ohne versteckte Kosten</p>
+</div>
+<div class="pricing">
+<div class="price-card">
+<div class="price-label">Starter</div>
+<div class="price-num">€500<small>einmalige Einrichtung</small></div>
+<div class="price-desc">+ €200/Monat</div>
+<ul class="price-list">
+<li>Website-Chatbot</li>
+<li>20 intelligente FAQ</li>
+<li>E-Mail-Support</li>
+<li>Basis-Analytics</li>
+</ul>
+</div>
+<div class="price-card best">
+<div class="price-label">Professional</div>
+<div class="price-num">€1.500<small>einmalige Einrichtung</small></div>
+<div class="price-desc">+ €500/Monat</div>
+<ul class="price-list">
+<li>WhatsApp Integration</li>
+<li>Kalender-Buchung</li>
+<li>100 intelligente FAQ</li>
+<li>Automatische Reminder</li>
+<li>Prioritäts-Support</li>
+</ul>
+</div>
+<div class="price-card">
+<div class="price-label">Enterprise</div>
+<div class="price-num">€3.000<small>einmalige Einrichtung</small></div>
+<div class="price-desc">+ €1.000/Monat</div>
+<ul class="price-list">
+<li>Voice-Agent</li>
+<li>CRM-Integration</li>
+<li>Unbegrenzte FAQ</li>
+<li>Mehrere Standorte</li>
+<li>Dedizierter Account Manager</li>
+</ul>
+</div>
+</div>
+
+<div class="cta-box">
+<h2>Bereit für Exzellenz?</h2>
+<p>Erstgespräch kostenlos und unverbindlich</p>
+<a href="mailto:kontakt@ai-automation.at" class="cta-btn">Termin vereinbaren</a>
+</div>
+
+<div class="footer">
+<div class="loc">📍 Dornbirn • Bregenz • Feldkirch • Bludenz</div>
+<p>AI Automatisierung Vorarlberg © 2026</p>
+<p>Exklusive KI-Lösungen für anspruchsvolle Unternehmen</p>
+</div>
+</div>
+
+<script>
+const API_KEY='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';
+const messages=[{role:'system',content:'Du bist ein exklusiver, höflicher AI-Concierge für Premium-Unternehmen in Vorarlberg. Du sprichst elegantes Deutsch, bist stets professionell und hilfsbereit.'}];
+function sendMessage(){
+const input=document.getElementById('userInput');
+const text=input.value.trim();
+if(!text)return;
+addMsg(text,true);
+input.value='';
+document.getElementById('typing').style.display='flex';
+messages.push({role:'user',content:text});
+fetch('https://api.openai.com/v1/chat/completions',{
+method:'POST',
+headers:{'Content-Type':'application/json','Authorization':'Bearer '+API_KEY},
+body:JSON.stringify({model:'gpt-3.5-turbo',messages:messages,max_tokens:150})
+})
+.then(r=>r.json())
+.then(data=>{
+const reply=data.choices[0].message.content;
+messages.push({role:'assistant',content:reply});
+addMsg(reply,false);
+})
+.catch(()=>addMsg('Entschuldigung, technische Probleme. Bitte später erneut versuchen.',false))
+.finally(()=>document.getElementById('typing').style.display='none');
+}
+function addMsg(text,isUser){
+const chat=document.getElementById('chatArea');
+const div=document.createElement('div');
+div.className='msg '+(isUser?'user':'bot');
+div.textContent=text;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
